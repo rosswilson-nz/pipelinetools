@@ -18,6 +18,18 @@ render_manuscript <- function(
   template = "output/_templates/article.typ",
   bibliography = "output/references.yaml"
 ) {
+  warning(
+    "`render_manuscript()` is deprecated. Prefer compiling the Typst source directly."
+  )
+  if (
+    !(requireNamespace("purrr", quietly = TRUE) &&
+      requireNamespace("stringr", quietly = TRUE))
+  ) {
+    stop(
+      "Packages \"purrr\" and \"stringr\" must be installed to use render_manuscript().",
+      call. = FALSE
+    )
+  }
   if (length(fig)) {
     # Extract preferred image format
     fig <- purrr::modify_tree(fig, leaf = extract_image)

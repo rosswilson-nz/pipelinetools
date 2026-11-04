@@ -145,7 +145,7 @@ tar_data <- function(
   filename <- as.expression(substitute(filename))
   targets::tar_assert_nonmissing(
     filename[[1]],
-    stringr::str_glue("target {name_base} has no command.")
+    sprintf("target %s has no filename.", name_base)
   )
   filename <- targets::tar_tidy_eval(
     substitute(fs::path("raw_data", filename)),
@@ -157,13 +157,13 @@ tar_data <- function(
   pattern <- targets::tar_tidy_eval(pattern, envir, tidy_eval)
   garbage_collection <- isTRUE(garbage_collection)
 
-  name_file <- stringr::str_glue("file_{name_base}")
-  name_raw <- stringr::str_glue("raw_{name_base}")
+  name_file <- sprintf("file_%s", name_base)
+  name_raw <- sprintf("raw_%s", name_base)
   file <- as.symbol(name_file)
 
   targets::tar_assert_nonmissing(
     fn,
-    stringr::str_glue("target {name_base} has no `fn`.")
+    sprintf("target %s has no `fn`.", name_base)
   )
   fn <- substitute(fn)
 

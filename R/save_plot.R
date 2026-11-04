@@ -32,6 +32,12 @@ save_plot <- function(
   png = TRUE,
   create_dir = TRUE
 ) {
+  if (!requireNamespace("ggplot2", quietly = TRUE)) {
+    stop(
+      "Package \"ggplot2\" must be installed to use save_plot().",
+      call. = FALSE
+    )
+  }
   file_svg <- fs::path("output", "_figures", filename, ext = "svg")
   out <- list(svg = file_svg)
   if (is.null(device)) {

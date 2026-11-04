@@ -138,19 +138,19 @@ tar_figure <- function(
   targets::tar_assert_chr(name)
   targets::tar_assert_nzchar(name)
   targets::tar_assert_lgl(tidy_eval)
-  name <- stringr::str_glue("fig_{name}")
+  name <- sprintf("fig_%s", name)
 
   filename <- as.expression(substitute(filename))
   targets::tar_assert_nonmissing(
     filename[[1]],
-    stringr::str_glue("target {name} has no command.")
+    sprintf("target %s has no filename.", name)
   )
   filename <- targets::tar_tidy_eval(filename, envir, TRUE)
 
   command <- as.expression(substitute(command))
   targets::tar_assert_nonmissing(
     command[[1]],
-    stringr::str_glue("target {name} has no command.")
+    sprintf("target %s has no command.", name)
   )
   command <- targets::tar_tidy_eval(command, envir, tidy_eval)
   command <- targets::tar_tidy_eval(
