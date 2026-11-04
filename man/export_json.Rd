@@ -4,7 +4,7 @@
 \alias{export_json}
 \title{Write outputs to JSON file for Typst import}
 \usage{
-export_json(x, path = "output/values.json", auto_unbox = TRUE, ...)
+export_json(x, path, auto_unbox = TRUE, ...)
 }
 \arguments{
 \item{x}{List of R objects}

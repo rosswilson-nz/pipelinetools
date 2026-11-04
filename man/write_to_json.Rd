@@ -4,10 +4,12 @@
 \alias{write_to_json}
 \title{Write outputs to JSON file for Typst import}
 \usage{
-write_to_json(x, filename, ...)
+write_to_json(x, filename = "values", ...)
 }
 \arguments{
 \item{x}{List of R objects}
+
+\item{...}{Passed to \code{export_json()}}
 
 \item{path}{JSON filename stub}
 }
