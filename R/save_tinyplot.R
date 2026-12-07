@@ -9,9 +9,8 @@
 #' @param device (optional) Device to use for SVG output
 #' @param device_pdf (optional) Device to use for PDF output
 #' @param device_png (optional) Device to use for PNG output
-#' @param height,width Plot size in inches (by default; use `units = ` to
-#'     alternatively specify `"cm"`, `"mm`", or `"px"`).
-#' @param web_fonts Passed through to `svglite::svglite()`.
+#' @param height,width Plot size in inches.
+#' @param web_fonts Passed through to `svglite::svglite()` if available.
 #' @param ... Passed through to graphics devices.
 #' @param pdf Whether to produce PDF output (as well as SVG).
 #' @param png Whether to produce PNG output (as well as SVG).

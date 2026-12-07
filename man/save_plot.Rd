@@ -2,7 +2,7 @@
 % Please edit documentation in R/save_plot.R
 \name{save_plot}
 \alias{save_plot}
-\title{Save plot to SVG (and optionally PDF) file}
+\title{Save plot to SVG/PDF/PNG file}
 \usage{
 save_plot(
   plot,
@@ -12,6 +12,7 @@ save_plot(
   device_png = NULL,
   height = NA,
   width = NA,
+  web_fonts = list(),
   ...,
   pdf = TRUE,
   png = TRUE,
@@ -29,8 +30,9 @@ save_plot(
 
 \item{device_png}{(optional) Device to use for PNG output}
 
-\item{height, width}{Plot size in inches (by default; use \verb{units = } to
-alternatively specify \code{"cm"}, \verb{"mm}", or \code{"px"}).}
+\item{height, width}{Plot size in inches.}
+
+\item{web_fonts}{Passed through to \code{svglite::svglite()} if available.}
 
 \item{...}{Passed through to \code{ggplot2::ggsave()}}
 
@@ -41,10 +43,9 @@ alternatively specify \code{"cm"}, \verb{"mm}", or \code{"px"}).}
 \item{create_dir}{Whether to create the output directory if it doesn't exist.}
 }
 \description{
-A wrapper around \code{ggplot2::ggsave()} to save plots to SVG file for inclusion
-in Typst source documents.
+A wrapper around \code{ggplot2::ggsave()} to save plots to SVG/PDF/PNG file for
+inclusion in Typst source documents.
 }
 \details{
-Returns the path to the produced SVG file, for use in
-\code{tarchetypes::tar_file()}.
+Returns the path to the produced file(s).
 }

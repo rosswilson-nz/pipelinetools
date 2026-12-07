@@ -1,18 +1,17 @@
-#' Save plot to SVG (and optionally PDF) file
+#' Save plot to SVG/PDF/PNG file
 #'
-#' A wrapper around `ggplot2::ggsave()` to save plots to SVG file for inclusion
-#'     in Typst source documents.
+#' A wrapper around `ggplot2::ggsave()` to save plots to SVG/PDF/PNG file for
+#'     inclusion in Typst source documents.
 #'
-#' Returns the path to the produced SVG file, for use in
-#'     `tarchetypes::tar_file()`.
+#' Returns the path to the produced file(s).
 #'
 #' @param plot Plot to save
 #' @param filename File name to create on disk
 #' @param device (optional) Device to use for SVG output
 #' @param device_pdf (optional) Device to use for PDF output
 #' @param device_png (optional) Device to use for PNG output
-#' @param height,width Plot size in inches (by default; use `units = ` to
-#'     alternatively specify `"cm"`, `"mm`", or `"px"`).
+#' @param height,width Plot size in inches.
+#' @param web_fonts Passed through to `svglite::svglite()` if available.
 #' @param ... Passed through to `ggplot2::ggsave()`
 #' @param pdf Whether to produce PDF output (as well as SVG).
 #' @param png Whether to produce PNG output (as well as SVG).
@@ -27,6 +26,7 @@ save_plot <- function(
   device_png = NULL,
   height = NA,
   width = NA,
+  web_fonts = list(),
   ...,
   pdf = TRUE,
   png = TRUE,
@@ -42,24 +42,46 @@ save_plot <- function(
   out <- list(svg = file_svg)
   if (is.null(device)) {
     if (rlang::is_installed("svglite")) {
-      device <- svglite::svglite
+      ggplot2::ggsave(
+        file_svg,
+        plot,
+        svglite::svglite,
+        height = height,
+        width = width,
+        create.dir = create_dir,
+        web_fonts = web_fonts,
+        ...
+      )
     } else {
-      device <- grDevices::svg
+      ggplot2::ggsave(
+        file_svg,
+        plot,
+        grDevices::svg,
+        height = height,
+        width = width,
+        create.dir = create_dir,
+        ...
+      )
     }
+  } else {
+    ggplot2::ggsave(
+      file_svg,
+      plot,
+      device,
+      height = height,
+      width = width,
+      create.dir = create_dir,
+      ...
+    )
   }
-  ggplot2::ggsave(
-    file_svg,
-    plot,
-    device,
-    height = height,
-    width = width,
-    create.dir = create_dir,
-    ...
-  )
 
   if (pdf) {
     if (is.null(device_pdf)) {
-      device_pdf <- grDevices::cairo_pdf
+      if (rlang::is_installed("portable")) {
+        device_pdf <- portable::portable_pdf
+      } else {
+        device_pdf <- grDevices::cairo_pdf
+      }
     }
     file_pdf <- fs::path("output", "_figures", filename, ext = "pdf")
     out <- append(out, list(pdf = file_pdf))

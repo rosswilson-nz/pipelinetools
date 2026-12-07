@@ -24,4 +24,4 @@ Imports:
     jsonlite,
     rlang,
     targets
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
