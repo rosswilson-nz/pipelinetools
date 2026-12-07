@@ -26,6 +26,7 @@ save_tinyplot <- function(
   device_png = NULL,
   height = NULL,
   width = NULL,
+  web_fonts = list(),
   ...,
   pdf = TRUE,
   png = TRUE,
