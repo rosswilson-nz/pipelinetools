@@ -1,10 +1,8 @@
-#' Save plot to SVG (and optionally PDF) file
+#' Save plot to SVG/PDF/PNG file
 #'
-#' A wrapper around `ggplot2::ggsave()` to save plots to SVG file for inclusion
-#'     in Typst source documents.
+#' Save plots to SVG/PDF/PNG file for inclusion in Typst source documents.
 #'
-#' Returns the path to the produced SVG file, for use in
-#'     `tarchetypes::tar_file()`.
+#' Returns the path to the produced file(s).
 #'
 #' @param fn Plot-generating function
 #' @param filename File name to create on disk
@@ -13,7 +11,8 @@
 #' @param device_png (optional) Device to use for PNG output
 #' @param height,width Plot size in inches (by default; use `units = ` to
 #'     alternatively specify `"cm"`, `"mm`", or `"px"`).
-#' @param ... Passed through to `ggplot2::ggsave()`
+#' @param web_fonts Passed through to `svglite::svglite()`.
+#' @param ... Passed through to graphics devices.
 #' @param pdf Whether to produce PDF output (as well as SVG).
 #' @param png Whether to produce PNG output (as well as SVG).
 #' @param create_dir Whether to create the output directory if it doesn't exist.
@@ -34,18 +33,27 @@ save_tinyplot <- function(
 ) {
   height <- height %||% 8
   width <- width %||% 10
-  fs::dir_create(fs::path("output", "_figures"))
+  if (create_dir) {
+    fs::dir_create(fs::path("output", "_figures"))
+  }
 
   file_svg <- fs::path("output", "_figures", filename, ext = "svg")
   out <- list(svg = file_svg)
   if (is.null(device)) {
     if (rlang::is_installed("svglite")) {
-      device <- svglite::svglite
+      svglite::svglite(
+        file_svg,
+        width = width,
+        height = height,
+        web_fonts = web_fonts,
+        ...
+      )
     } else {
-      device <- grDevices::svg
+      grDevices::svg(file_svg, width = width, height = height, ...)
     }
+  } else {
+    device(file_svg, width = width, height = height, ...)
   }
-  device(file_svg, width = width, height = height, ...)
   fn()
   dev.off()
 
