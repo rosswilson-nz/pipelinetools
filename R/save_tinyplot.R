@@ -61,7 +61,11 @@ save_tinyplot <- function(
     file_pdf <- fs::path("output", "_figures", filename, ext = "pdf")
     out <- append(out, list(pdf = file_pdf))
     if (is.null(device_pdf)) {
-      device_pdf <- grDevices::cairo_pdf
+      if (rlang::is_installed("portable")) {
+        device_pdf <- portable::portable_pdf
+      } else {
+        device_pdf <- grDevices::cairo_pdf
+      }
     }
     device_pdf(file_pdf, width = width, height = height, ...)
     fn()
