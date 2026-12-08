@@ -13,6 +13,7 @@ BugReports: https://github.com/rosswilson-nz/pipelinetools/issues
 Depends: R (>= 4.1.0)
 Suggests: 
     ggplot2,
+    portable (>= 0.0.0.9000),
     purrr,
     ragg,
     stringr,
@@ -22,6 +23,9 @@ Config/testthat/edition: 3
 Imports: 
     fs,
     jsonlite,
+    qualpalr,
     rlang,
     targets
 Config/roxygen2/version: 8.1.2
+Remotes: 
+    r-lib/portable
